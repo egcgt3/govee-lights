@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Pastel palette */
+@theme inline {
+  --color-cream: #fffaf4;
+  --color-ink: #2e2a47;
+  --color-ink-soft: #5d5878;
+  --color-lavender: #cdb4ff;
+  --color-lavender-soft: #efe7ff;
+  --color-pink: #ffc8dd;
+  --color-pink-soft: #ffeef5;
+  --color-mint: #b9f3e4;
+  --color-mint-soft: #e8fbf5;
+  --color-peach: #ffd6a5;
+  --color-peach-soft: #fff1e0;
+  --color-sky: #bde0fe;
+  --color-sky-soft: #eaf5ff;
+  --color-butter: #fdf1a8;
+
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Animated "light strip" accent */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bulb {
+  animation: twinkle 2.4s ease-in-out infinite;
+  box-shadow: 0 0 14px 3px currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Twinkle for SVG bulbs in the hero illustration */
+@keyframes svg-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.svg-bulb {
+  animation: svg-twinkle 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-bulb {
+    animation: none;
+  }
+}
