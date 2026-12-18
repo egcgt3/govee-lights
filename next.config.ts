@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
+      // Temporary: Govee product photos used as local placeholders.
+      {
+        protocol: "https",
+        hostname: "cdn.shopify.com",
+        pathname: "/s/files/1/0512/3489/8105/**",
+      },
     ],
   },
 };

@@ -5,6 +5,10 @@
 const unsplash = (id: string, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
+// Placeholder only — see note on `services` below.
+const govee = (file: string) =>
+  `https://cdn.shopify.com/s/files/1/0512/3489/8105/files/${file}`;
+
 export type SiteImage = { src: string; alt: string };
 
 export const images = {
@@ -16,22 +20,25 @@ export const images = {
     src: unsplash("photo-1572249930263-64fc5bbdb14b", 1200),
     alt: "Colorful LED lights",
   },
+  // ⚠️ TEMPORARY PLACEHOLDERS — Govee's own product photos, linked from
+  // their store CDN for local preview only. Do NOT launch with these:
+  // replace with photos of your own installs (or Govee-approved assets).
   services: {
     permanent: {
-      src: unsplash("photo-1673542004108-7ed4128d4b66", 1000),
-      alt: "House at night with its roofline lit up",
+      src: govee("govee-permanent-outdoor-christmas-rgbic-light_68decf22-a036-400d-ba76-cb8de3f5c64c.jpg"),
+      alt: "Two-story house with colorful permanent outdoor lights along the roofline",
     },
     string: {
-      src: unsplash("photo-1544397838-37a35169ebf0", 1000),
-      alt: "Tree wrapped in string lights beside a house",
+      src: govee("Daily-p_2x_6b05fc2c-d1c6-43a3-82fe-ff34c54a4c37.jpg"),
+      alt: "Outdoor string lights glowing over a backyard",
     },
     pathway: {
-      src: unsplash("photo-1706164971309-fb4785fe6ceb", 1000),
-      alt: "Modern home with a lit walkway leading to the front door",
+      src: govee("1-pc.jpg"),
+      alt: "Color-changing pathway lights along a garden walkway",
     },
     wall: {
-      src: unsplash("photo-1616756405607-590773a1fbf4", 1000),
-      alt: "Home exterior lit with wall and flood lights at night",
+      src: govee("1_6545dea7-f302-4145-a928-ae99fabec820.jpg"),
+      alt: "Up-and-down wall lights washing a home's exterior in color",
     },
   },
   gallery: [
